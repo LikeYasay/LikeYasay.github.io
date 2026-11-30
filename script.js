@@ -87,9 +87,13 @@
       tags: ["Mobile UI", "E-commerce", "Branding", "Onboarding"],
       bg: "linear-gradient(135deg, #ffd23f 0%, #f2a516 55%, #b5651d 100%)",
       visual: "phone",
-      ghost: "Buy &amp; sell<br/>on campus",
-      img: "assets/projects/wildcart.webp",
-      imgW: 640, imgH: 1180,
+      img: "assets/projects/wildcart-home.webp",
+      imgW: 474, imgH: 1053,
+      img2: "assets/projects/wildcart-login.webp",
+      statusBar: "#fcfaf6",
+      statusBar2: "#800000",
+      alt: "WildCart mobile home screen: Your One Stop Campus Shop",
+      alt2: "WildCart mobile sign-in screen",
       embed: figmaEmbed("1WoenQzjIcbJpaz9EQiiKE/Wildcart", "node-id=52-53&page-id=0%3A1&starting-point-node-id=52%3A53"),
       link: "https://www.figma.com/proto/1WoenQzjIcbJpaz9EQiiKE/Wildcart?node-id=52-53&page-id=0%3A1&starting-point-node-id=52%3A53&t=3RVZshtGoxmhRJYK-1",
     },
@@ -145,8 +149,9 @@
       case "tall":
         return `<div class="browser browser--tall"><div class="browser__bar"><i></i><i></i><i></i><b></b></div><div class="browser__screen">${img}</div></div>`;
       case "phone":
+        const scr = (c) => (c ? `<div class="phone__screen phone__screen--inset" style="background:${c}">` : `<div class="phone__screen">`);
         return p.img2
-          ? `<div class="phone"><div class="phone__screen">${img}</div></div><div class="phone phone--back"><div class="phone__screen"><img src="${p.img2}" alt="${p.alt2 || ""}" width="${p.imgW}" height="${p.imgH}" loading="lazy" /></div></div>`
+          ? `<div class="phone">${scr(p.statusBar)}${img}</div></div><div class="phone phone--back">${scr(p.statusBar2)}<img src="${p.img2}" alt="${p.alt2 || ""}" width="${p.imgW}" height="${p.imgH}" loading="lazy" /></div></div>`
           : `<div class="phone"><div class="phone__screen">${img}</div></div><div class="phone-ghost" aria-hidden="true"></div>`;
       default:
         return `<div class="cover">${img}<span class="cover__label">${p.title}</span></div>`;
