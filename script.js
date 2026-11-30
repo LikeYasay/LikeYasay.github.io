@@ -52,10 +52,13 @@
       desc: "Waiting for a free PC shouldn't be a guessing game. ByteZone lets gamers reserve a station, extend playtime, order snacks and track usage from their phone — while café staff see every seat in real time.",
       meta: [["Role", "Designer & Developer"], ["Year", "2024–2025"], ["Platform", "Android (Kotlin)"]],
       tags: ["Mobile UI", "Booking flow", "Ordering", "Usage tracking"],
-      bg: "linear-gradient(135deg, #3a1f8f 0%, #1a1450 50%, #06202c 100%)",
-      visual: "cover",
-      img: "assets/projects/bytezone.webp",
-      imgW: 800, imgH: 409,
+      bg: "linear-gradient(135deg, #1fb8e6 0%, #165a9c 45%, #0b1030 100%)",
+      visual: "phone",
+      img: "assets/projects/bytezone-home.webp",
+      imgW: 308, imgH: 686,
+      img2: "assets/projects/bytezone-login.webp",
+      alt: "ByteZone mobile home screen showing play hours and reservation status",
+      alt2: "ByteZone mobile login screen",
       embed: figmaEmbed("i0pffrBQ1n1lKsfH5BVR6c/BYTZONE", "page-id=0%3A1&node-id=40-10&starting-point-node-id=3%3A15"),
       link: "https://www.figma.com/proto/i0pffrBQ1n1lKsfH5BVR6c/BYTZONE?page-id=0%3A1&node-id=40-10&starting-point-node-id=3%3A15&t=Jy17UyVAmpymLYzV-1",
     },
@@ -135,14 +138,16 @@
 
   /* ---------------- Render projects ---------------- */
   const visualHTML = (p) => {
-    const img = `<img src="${p.img}" alt="${p.title} prototype screen" width="${p.imgW}" height="${p.imgH}" loading="lazy" />`;
+    const img = `<img src="${p.img}" alt="${p.alt || `${p.title} prototype screen`}" width="${p.imgW}" height="${p.imgH}" loading="lazy" />`;
     switch (p.visual) {
       case "browser":
         return `<div class="browser"><div class="browser__bar"><i></i><i></i><i></i><b></b></div>${img}</div>`;
       case "tall":
         return `<div class="browser browser--tall"><div class="browser__bar"><i></i><i></i><i></i><b></b></div><div class="browser__screen">${img}</div></div>`;
       case "phone":
-        return `<div class="phone"><div class="phone__screen">${img}</div></div><div class="phone-ghost" aria-hidden="true"></div>`;
+        return p.img2
+          ? `<div class="phone"><div class="phone__screen">${img}</div></div><div class="phone phone--back"><div class="phone__screen"><img src="${p.img2}" alt="${p.alt2 || ""}" width="${p.imgW}" height="${p.imgH}" loading="lazy" /></div></div>`
+          : `<div class="phone"><div class="phone__screen">${img}</div></div><div class="phone-ghost" aria-hidden="true"></div>`;
       default:
         return `<div class="cover">${img}<span class="cover__label">${p.title}</span></div>`;
     }
