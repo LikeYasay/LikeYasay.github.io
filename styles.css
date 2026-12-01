@@ -750,40 +750,11 @@ body.no-scroll { overflow: hidden; }
 /* ==========================================================
    Interactive section backgrounds
    ========================================================== */
-@property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
-@property --my { syntax: "<length-percentage>"; inherits: true; initial-value: 40%; }
 
 .section > .container,
 .hero > .container { position: relative; z-index: 1; }
 .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .fx-canvas { width: 100%; height: 100%; display: block; }
-
-/* Cursor spotlight that reveals a pattern; drifts on its own until the pointer moves in */
-.fx--spot {
-  --spot: 380px;
-  animation: fx-drift 18s ease-in-out infinite alternate;
-  -webkit-mask-image: radial-gradient(var(--spot) circle at var(--mx) var(--my), #000 0%, rgba(0,0,0,.6) 40%, transparent 72%);
-          mask-image: radial-gradient(var(--spot) circle at var(--mx) var(--my), #000 0%, rgba(0,0,0,.6) 40%, transparent 72%);
-}
-.fx--spot::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(calc(var(--spot) * .9) circle at var(--mx) var(--my), rgba(76, 155, 255, .28), transparent 70%);
-}
-.is-tracking > .fx--spot { animation: none; }
-@keyframes fx-drift {
-  0%   { --mx: 18%; --my: 25%; }
-  50%  { --mx: 70%; --my: 65%; }
-  100% { --mx: 85%; --my: 20%; }
-}
-.fx--dots {
-  background-image: radial-gradient(rgba(170, 214, 255, .95) 1.4px, transparent 1.9px);
-  background-size: 22px 22px;
-}
-/* Experience: calm ambient glow kept to the edges, away from the text, no cursor effects */
-.fx--calm::before, .fx--calm::after { content: ""; position: absolute; border-radius: 50%; filter: blur(80px); }
-.fx--calm::before { width: 520px; height: 520px; right: -220px; top: -120px; background: radial-gradient(circle, rgba(47, 128, 255, .16), transparent 65%); animation: calm-breathe 14s ease-in-out infinite alternate; }
-.fx--calm::after { width: 420px; height: 420px; left: -240px; bottom: 10%; background: radial-gradient(circle, rgba(143, 123, 255, .10), transparent 65%); animation: calm-breathe 18s ease-in-out infinite alternate-reverse; }
-@keyframes calm-breathe { from { opacity: .6; } to { opacity: 1; } }
 
 /* Floating orbs with pointer parallax */
 .fx--orbs .orb {
@@ -822,13 +793,13 @@ body.no-scroll { overflow: hidden; }
 /* Pulse rings behind the contact card */
 .fx--rings span {
   position: absolute; left: 50%; top: 45%; width: 240px; height: 240px; margin: -120px 0 0 -120px;
-  border-radius: 50%; border: 1px solid rgba(156, 207, 255, .35);
-  animation: ring 8s cubic-bezier(.2, .6, .3, 1) infinite; opacity: 0;
+  border-radius: 50%; border: 1px solid rgba(156, 207, 255, .2);
+  animation: ring 14s cubic-bezier(.2, .6, .3, 1) infinite; opacity: 0;
 }
-.fx--rings span:nth-child(2) { animation-delay: 2s; }
-.fx--rings span:nth-child(3) { animation-delay: 4s; }
-.fx--rings span:nth-child(4) { animation-delay: 6s; }
-@keyframes ring { 0% { transform: scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: scale(6); opacity: 0; } }
+.fx--rings span:nth-child(2) { animation-delay: 3.5s; }
+.fx--rings span:nth-child(3) { animation-delay: 7s; }
+.fx--rings span:nth-child(4) { animation-delay: 10.5s; }
+@keyframes ring { 0% { transform: scale(.6); opacity: 0; } 15% { opacity: .7; } 100% { transform: scale(6); opacity: 0; } }
 
 /* Hero glow follows the pointer a little */
 .hero__glow { transform: translate(calc(var(--px, 0) * 40px), calc(var(--py, 0) * 30px)); transition: transform 1.2s var(--ease); }
@@ -847,7 +818,6 @@ body.no-scroll { overflow: hidden; }
 .timeline > li.is-past::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px rgba(76, 155, 255, .18); }
 
 @media (max-width: 600px) {
-  .fx--spot { --spot: 220px; }
   .orb--1 { width: 280px; height: 280px; }
   .orb--2 { width: 240px; height: 240px; }
   .orb--3 { width: 200px; height: 200px; }
@@ -856,7 +826,7 @@ body.no-scroll { overflow: hidden; }
   .timeline > li::before { left: -27px; width: 12px; height: 12px; top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fx--spot, .fx--orbs .orb i, .fx--aurora span, .fx--rings span, .fx--calm::before, .fx--calm::after { animation: none !important; }
+  .fx--orbs .orb i, .fx--aurora span, .fx--rings span, .fx--calm::before, .fx--calm::after { animation: none !important; }
   .fx--rings span { opacity: .25; }
 }
 
