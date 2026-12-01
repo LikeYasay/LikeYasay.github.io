@@ -779,10 +779,11 @@ body.no-scroll { overflow: hidden; }
   background-image: radial-gradient(rgba(170, 214, 255, .95) 1.4px, transparent 1.9px);
   background-size: 22px 22px;
 }
-.fx--lines {
-  --spot: 420px;
-  background-image: repeating-linear-gradient(135deg, rgba(156, 207, 255, .42) 0 1px, transparent 1px 18px);
-}
+/* Experience: calm ambient glow kept to the edges, away from the text, no cursor effects */
+.fx--calm::before, .fx--calm::after { content: ""; position: absolute; border-radius: 50%; filter: blur(80px); }
+.fx--calm::before { width: 520px; height: 520px; right: -220px; top: -120px; background: radial-gradient(circle, rgba(47, 128, 255, .16), transparent 65%); animation: calm-breathe 14s ease-in-out infinite alternate; }
+.fx--calm::after { width: 420px; height: 420px; left: -240px; bottom: 10%; background: radial-gradient(circle, rgba(143, 123, 255, .10), transparent 65%); animation: calm-breathe 18s ease-in-out infinite alternate-reverse; }
+@keyframes calm-breathe { from { opacity: .6; } to { opacity: 1; } }
 
 /* Floating orbs with pointer parallax */
 .fx--orbs .orb {
@@ -855,7 +856,7 @@ body.no-scroll { overflow: hidden; }
   .timeline > li::before { left: -27px; width: 12px; height: 12px; top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fx--spot, .fx--orbs .orb i, .fx--aurora span, .fx--rings span { animation: none !important; }
+  .fx--spot, .fx--orbs .orb i, .fx--aurora span, .fx--rings span, .fx--calm::before, .fx--calm::after { animation: none !important; }
   .fx--rings span { opacity: .25; }
 }
 
