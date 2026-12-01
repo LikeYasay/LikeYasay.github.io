@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://likeyasay.github.io/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0B0F'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23FF7A45'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0B0F'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%234C9BFF'%3EL%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -49,9 +49,10 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
+    <section class="hero" id="top" data-fx-track>
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="grid-bg" aria-hidden="true"></div>
+      <canvas class="fx fx-canvas" id="fx-hero" aria-hidden="true"></canvas>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="pill reveal"><span class="pulse" aria-hidden="true"></span> Open for UI/UX internship · 500 hrs · Onsite or hybrid</p>
@@ -59,7 +60,7 @@
             Designing <em>clarity</em> into complex digital experiences.
           </h1>
           <p class="hero__lead reveal">
-            I'm <strong>Lichael Yashua Ursulo</strong> — a UI/UX designer and fourth-year BSIT student at Cebu Institute of Technology – University. I turn tangled workflows like clinical schedules, café reservations and campus lost-and-found into interfaces people understand at a glance.
+            I'm <strong>Lichael Yashua Ursulo</strong>, a UI/UX designer and fourth-year BSIT student at Cebu Institute of Technology – University. I turn tangled workflows like clinical schedules, café reservations and campus lost-and-found into interfaces people understand at a glance.
           </p>
           <div class="hero__actions reveal">
             <a href="#work" class="btn btn--accent">View my work <span aria-hidden="true">↓</span></a>
@@ -114,18 +115,19 @@
     </div>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
+    <section class="section about" id="about" data-fx-track>
+      <div class="fx fx--spot fx--dots" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow"><span>01</span> About me</span>
         </div>
         <div class="about__grid">
           <p class="about__statement reveal">
-            I believe good design is <em>invisible</em> — it quietly organizes complex information so people can focus on what matters. From nursing students logging duty hours to gamers booking a PC, I design for the <em>real moment</em> someone needs to get something done.
+            I believe good design is <em>invisible</em>. It quietly organizes complex information so people can focus on what matters. From nursing students logging duty hours to gamers booking a PC, I design for the <em>real moment</em> someone needs to get something done.
           </p>
           <div class="about__side reveal">
             <p>
-              As UI/UX Designer and Project Manager for <strong>NurseLINK</strong>, I led design for a clinical-learning platform whose research was presented at the <strong>10th International Conference on Education and E-Learning</strong> in Tokyo. I've also designed for RoomRelay AI, CIT-U Campus Connect, ByteZone and WildCart — each one sharpening how I think about flows, hierarchy and usability.
+              As UI/UX Designer and Project Manager for <strong>NurseLINK</strong>, I led design for a clinical-learning platform whose research was presented at the <strong>10th International Conference on Education and E-Learning</strong> in Tokyo. I've also designed for RoomRelay AI, CIT-U Campus Connect, ByteZone and WildCart, and each one has sharpened how I think about flows, hierarchy and usability.
             </p>
             <ul class="facts">
               <li><span>Education</span><strong>BS Information Technology</strong><small>Cebu Institute of Technology – University · Class of 2027</small></li>
@@ -136,7 +138,7 @@
         </div>
 
         <ol class="process">
-          <li class="reveal"><span class="process__n">01</span><h3>Understand</h3><p>Map the real workflow and every stakeholder — students, staff, admins — before drawing a single box.</p></li>
+          <li class="reveal"><span class="process__n">01</span><h3>Understand</h3><p>Map the real workflow and every stakeholder (students, staff, admins) before drawing a single box.</p></li>
           <li class="reveal"><span class="process__n">02</span><h3>Structure</h3><p>Turn complexity into clear information architecture, user flows and low-fi wireframes.</p></li>
           <li class="reveal"><span class="process__n">03</span><h3>Design</h3><p>Craft consistent, accessible visual UI with reusable components and a clear hierarchy.</p></li>
           <li class="reveal"><span class="process__n">04</span><h3>Prototype &amp; test</h3><p>Build interactive Figma prototypes, gather feedback, and iterate until it feels effortless.</p></li>
@@ -145,7 +147,8 @@
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="section work" id="work">
+    <section class="section work" id="work" data-fx-track>
+      <div class="fx fx--orbs" aria-hidden="true"><span class="orb orb--1"><i></i></span><span class="orb orb--2"><i></i></span><span class="orb orb--3"><i></i></span></div>
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
@@ -160,7 +163,8 @@
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section class="section experience" id="experience">
+    <section class="section experience" id="experience" data-fx-track>
+      <div class="fx fx--spot fx--lines" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
@@ -171,6 +175,18 @@
         </div>
 
         <ol class="timeline">
+          <li class="reveal">
+            <div class="timeline__meta"><span class="year">2026</span><span class="tag tag--accent">Leadership</span></div>
+            <div class="timeline__body">
+              <h3>Internationalization (IZN) Ambassador <span>· Cebu Institute of Technology – University</span></h3>
+              <p class="role">November 2026 – Present · One of 17 newly inducted ambassadors</p>
+              <ul>
+                <li>Represent the university and its Internationalization Office as an official student ambassador.</li>
+                <li>Advocate for global engagement, cultural diversity and international collaboration.</li>
+                <li>Promote student participation in internationalization initiatives while fostering an inclusive, globally connected academic community.</li>
+              </ul>
+            </div>
+          </li>
           <li class="reveal">
             <div class="timeline__meta"><span class="year">2026</span><span class="tag tag--accent">Capstone &amp; Research</span></div>
             <div class="timeline__body">
@@ -207,7 +223,7 @@
             </div>
           </li>
           <li class="reveal">
-            <div class="timeline__meta"><span class="year">2024–25</span><span class="tag">Academic Mobile Project</span></div>
+            <div class="timeline__meta"><span class="year">2024-2025</span><span class="tag">Academic Mobile Project</span></div>
             <div class="timeline__body">
               <h3>ByteZone <span>— Computer Café Management &amp; Reservation</span></h3>
               <p class="role">Designer &amp; Developer · Kotlin mobile prototype</p>
@@ -218,14 +234,15 @@
             </div>
           </li>
           <li class="reveal">
-            <div class="timeline__meta"><span class="year">2023–27</span><span class="tag">Education</span></div>
+            <div class="timeline__meta"><span class="year">2023-2027</span><span class="tag">Education</span></div>
             <div class="timeline__body">
               <h3>Cebu Institute of Technology – University <span>— BS Information Technology</span></h3>
               <p class="role">Expected graduation 2027 · Cebu City, Philippines</p>
               <ul>
                 <li>Top 10 FlexhibIT BSIT Awardee (2nd Year).</li>
-                <li>Parangal Academic Achiever — 2023–2024, 2024–2025 and 2025–2026.</li>
+                <li>Parangal Academic Achiever: 2023–2024, 2024–2025 and 2025–2026.</li>
                 <li>Global Winter Program 2026 at Setsunan University, Osaka, Japan.</li>
+                <li>IZN Ambassador 2026, one of 17 newly inducted Internationalization Ambassadors.</li>
               </ul>
             </div>
           </li>
@@ -234,7 +251,8 @@
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section skills" id="skills">
+    <section class="section skills" id="skills" data-fx-track>
+      <canvas class="fx fx-canvas" id="fx-skills" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow"><span>04</span> Skills &amp; toolkit</span>
@@ -246,7 +264,7 @@
               <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z M8 20h8 M12 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <h3>UI/UX Design</h3>
-            <p>From first sketch to clickable prototype — designing interfaces that are clear, consistent and easy to use.</p>
+            <p>From first sketch to clickable prototype, I design interfaces that are clear, consistent and easy to use.</p>
             <div class="flow" aria-label="My design flow: sketch, wireframe, UI, prototype">
               <div class="flow__step"><span class="flow__shape flow__shape--sketch"></span>Sketch</div>
               <span class="flow__arrow" aria-hidden="true">→</span>
@@ -275,7 +293,7 @@
               <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4 M16 8l4 4-4 4 M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <h3>Technical</h3>
-            <p>I speak developer — so my designs are buildable.</p>
+            <p>I speak developer, so my designs are buildable.</p>
             <ul class="chips">
               <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>PHP</li><li>Java</li><li>C</li><li>Kotlin</li><li>MySQL</li><li>Supabase (PostgreSQL)</li><li>Git</li><li>ServiceNow</li><li>AWS Cloud</li>
             </ul>
@@ -295,7 +313,8 @@
     </section>
 
     <!-- ============ CREDENTIALS ============ -->
-    <section class="section credentials" id="credentials">
+    <section class="section credentials" id="credentials" data-fx-track>
+      <div class="fx fx--aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
@@ -326,14 +345,16 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" data-fx-track>
       <div class="contact__glow" aria-hidden="true"></div>
+      <div class="fx fx--rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="fx fx--spot fx--dots" aria-hidden="true"></div>
       <div class="container">
         <div class="contact__card reveal">
           <div class="contact__intro">
             <span class="eyebrow"><span>06</span> Let's work together</span>
             <h2 class="contact__title">Looking for a designer who <em>cares about the details?</em></h2>
-            <p>I'm currently looking for a <strong>UI/UX design internship</strong> (500 hours, onsite or hybrid). If you have a role, a project, or just want to chat about design — my inbox is open.</p>
+            <p>I'm currently looking for a <strong>UI/UX design internship</strong> (500 hours, onsite or hybrid). If you have a role, a project, or just want to chat about design, my inbox is open.</p>
 
             <a class="email-big" href="mailto:lichael.ursulo@gmail.com?subject=Let%27s%20work%20together">
               <span>lichael.ursulo@gmail.com</span>
@@ -368,20 +389,27 @@
             </ul>
           </div>
 
+          <div class="hire-wrap">
           <form class="hire-form" id="hire-form" novalidate>
             <h3>Send a hiring inquiry</h3>
-            <p class="hire-form__hint">This opens your email app with everything pre-filled — just hit send.</p>
-            <div class="field">
-              <label for="f-name">Your name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Dela Cruz" required />
+            <p class="hire-form__hint">Your message goes straight to my inbox. I'll reply to the email you leave here.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Dela Cruz" required />
+              </div>
+              <div class="field">
+                <label for="f-email">Your email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+              </div>
             </div>
             <div class="field">
-              <label for="f-company">Company</label>
+              <label for="f-company">Company <small>(optional)</small></label>
               <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Acme Studio" />
             </div>
             <div class="field">
-              <label for="f-type">Opportunity</label>
-              <div class="seg" role="radiogroup" aria-label="Opportunity type">
+              <label id="f-type-label">Opportunity</label>
+              <div class="seg" role="radiogroup" aria-labelledby="f-type-label">
                 <label><input type="radio" name="type" value="UI/UX Internship" checked /><span>Internship</span></label>
                 <label><input type="radio" name="type" value="Freelance project" /><span>Freelance</span></label>
                 <label><input type="radio" name="type" value="Full-time role" /><span>Full-time</span></label>
@@ -391,9 +419,17 @@
               <label for="f-msg">Message</label>
               <textarea id="f-msg" name="message" rows="4" placeholder="Tell me a bit about the role or project…" required></textarea>
             </div>
-            <button type="submit" class="btn btn--accent btn--block">Email Lichael — let's talk <span aria-hidden="true">→</span></button>
-            <p class="form-error" id="form-error" role="alert" hidden>Please add your name and a short message.</p>
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn btn--accent btn--block" id="hire-submit"><span class="btn-label">Send inquiry</span> <span aria-hidden="true">→</span></button>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
           </form>
+          <div class="hire-done" id="hire-done" hidden tabindex="-1">
+            <span class="hire-done__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Message sent!</h3>
+            <p id="hire-done-text">Thanks for reaching out. I'll get back to you soon.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="hire-again">Send another message</button>
+          </div>
+          </div>
         </div>
       </div>
     </section>
